@@ -1,0 +1,8 @@
+
+### `LICENSE`
+```txt
+MIT License
+
+Copyright (c) 2026 a.h.m nazmul hasan
+
+Permission is hereby granted...

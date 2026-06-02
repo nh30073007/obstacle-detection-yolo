@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  obstacle-detection:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    environment:
+      - DEVICE=cpu
+    command: python src/train.py

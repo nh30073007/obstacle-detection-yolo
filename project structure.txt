@@ -1,0 +1,83 @@
+obstacle-detection-yolo/
+│
+├── .env.example                 # এনভায়রনমেন্ট ভেরিয়েবল টেমপ্লেট
+├── .gitignore                   # গিট ইগনোর (ডাটা, মডেল, ক্যাশে)
+├── requirements.txt             # রানটাইম ডিপেন্ডেন্সি
+├── requirements-dev.txt         # ডেভেলপমেন্ট ডিপেন্ডেন্সি (pytest, black, etc.)
+├── pyproject.toml               # প্রোজেক্ট কনফিগারেশন (ব্ল্যাক, ইসোর্ট, মাইপাই)
+├── Makefile                     # সহজ কমান্ড (setup, train, predict, test)
+├── Dockerfile                   # ডকার ইমেজ তৈরি (অপশনাল)
+├── docker-compose.yml           # ডকার কম্পোজ (অপশনাল)
+├── README.md                    # প্রোজেক্টের বিবরণ, সেটআপ, ব্যবহার
+├── LICENSE                      # MIT বা অন্য লাইসেন্স
+│
+├── config/                      # কনফিগারেশন
+│   ├── __init__.py
+│   ├── settings.py              # Pydantic সেটিংস (.env থেকে লোড)
+│   ├── logging_config.py        # লগিং কনফিগারেশন
+│   └── data_config.yaml         # YOLO ডাটাসেট কনফিগ (class names, paths)
+│
+├── data/                        # ডাটা ফোল্ডার (git এ থাকবে না)
+│   ├── raw/                     # আসল ডাউনলোড করা ডাটা 
+│   ├── processed/               # প্রি-প্রসেস করা ডাটা (YOLO ফরম্যাটে)
+│   ├── train/
+│   │   ├── images/
+│   │   └── labels/
+│   ├── valid/
+│   │   ├── images/
+│   │   └── labels/
+│   └── test/
+│       ├── images/
+│       └── labels/
+│
+├── models/                      # প্রশিক্ষিত মডেল ফাইল (git এ থাকবে না)
+│   ├── yolov8n.pt               # বেস প্রি-ট্রেইনড মডেল (ডাউনলোড হবে)
+│   └── best.pt                  # ফাইন-টিউনড মডেল
+│
+├── src/                         # মূল সোর্স কোড
+│   ├── __init__.py
+│   ├── main.py                  # কমান্ড লাইন এন্ট্রি পয়েন্ট (ঐচ্ছিক)
+│   ├── train.py                 # মডেল ট্রেনিং স্ক্রিপ্ট
+│   ├── predict.py               # প্রেডিকশন স্ক্রিপ্ট (সিঙ্গেল ইমেজ/ভিডিও)
+│   ├── evaluate.py              # টেস্ট সেটে মূল্যায়ন
+│   │
+│   ├── data/                    # ডাটা হ্যান্ডলিং
+│   │   ├── __init__.py
+│   │   ├── dataset.py           # YOLO ডাটাসেট লোডার (যদি কাস্টম প্রয়োজন হয়)
+│   │   ├── augment.py           # কাস্টম অগমেন্টেশন (YOLO ইতিমধ্যে আছে, কিন্তু প্রো দেখাতে)
+│   │   └── convert.py           # অন্যান্য ফরম্যাট (COCO, VOC) থেকে YOLO তে কনভার্ট
+│   │
+│   ├── models/                  # মডেল আর্কিটেকচার (YOLOv8 প্রি-বিল্ট)
+│   │   ├── __init__.py
+│   │   └── yolo_wrapper.py      # YOLO ক্লাসের র‍্যাপার (লগিং, কনফিগ হ্যান্ডলিং)
+│   │
+│   ├── utils/                   # হেল্পার ফাংশন
+│   │   ├── __init__.py
+│   │   ├── visualization.py     # বাউন্ডিং বক্স প্লট করা, confusion matrix
+│   │   ├── metrics.py           # mAP, precision, recall ক্যালকুলেশন
+│   │   ├── logger.py            # কাস্টম লগার (র‍্যাপার)
+│   │   └── file_utils.py        # ফাইল I/O, পাথ ম্যানেজমেন্ট
+│   │
+│   └── scripts/                 # এক্সিকিউটেবল স্ক্রিপ্ট
+│       ├── split_dataset.py     # ডাটা ট্রেন/ভ্যালিড/টেস্টে ভাগ করা
+│       ├── check_labels.py      # লেবেল ফরম্যাট যাচাই
+│       └── download_models.py   # প্রি-ট্রেইনড মডেল ডাউনলোড
+│
+├── logs/                        # লগ ফাইল (ট্রেনিং লস, মেট্রিক্স)
+│   ├── train_20260526.log
+│   └── eval_20260526.log
+│
+├── notebooks/                   # এক্সপ্লোরেটরি নোটবুক (জুপিটার)
+│   ├── 01_eda.ipynb
+│   └── 02_inference_demo.ipynb
+│
+├── tests/                       # ইউনিট টেস্ট
+│   ├── __init__.py
+│   ├── test_data.py
+│   ├── test_utils.py
+│   └── test_model.py
+│
+└── docs/                        # ডকুমেন্টেশন
+    ├── setup.md
+    ├── architecture.md
+    └── deployment.md

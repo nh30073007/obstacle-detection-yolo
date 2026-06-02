@@ -1,0 +1,4 @@
+
+cd C:\Users\User\Desktop\obstacle_detection
+python src/train.py
+

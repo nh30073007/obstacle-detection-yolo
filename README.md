@@ -11,41 +11,24 @@
 
 ## 📌 Key Features
 
-- **25 obstacle classes** (Bike, Building, Car, Person, Stairs, Traffic sign, Electrical Pole, Road, Motorcycle, Dustbin, Dog, Manhole, Tree, Guard rail, Pedestrian crosswalk, Truck, Bus, Bench, Traffic Cone, Fire hydrant, Traffic Barrel, Plant Pot, Electrical Box, Chair, Bicycle Rack)
-- **Automatic checkpoint resume** – stop and resume training anytime
-- **GPU accelerated** (CUDA) – fast training & inference
-- **Modular configuration** – Pydantic settings, YAML dataset config
-- **Comprehensive logging** – training metrics, confusion matrix, F1 curves
-- **Docker support** – easy deployment
-- **Makefile** – simplified training & prediction commands
+- **25 obstacle classes** – Bike, Building, Car, Person, Stairs, Traffic sign, Electrical Pole, Road, Motorcycle, Dustbin, Dog, Manhole, Tree, Guard rail, Pedestrian crosswalk, Truck, Bus, Bench, Traffic Cone, Fire hydrant, Traffic Barrel, Plant Pot, Electrical Box, Chair, Bicycle Rack.
+- **Automatic checkpoint resume** – stop and resume training anytime.
+- **GPU accelerated** (CUDA) – fast training & inference.
+- **Modular configuration** – Pydantic settings, YAML dataset config.
+- **Comprehensive logging** – training metrics, confusion matrix, F1 curves.
+- **Docker support** – easy deployment.
+- **Makefile** – simplified training & prediction commands.
 
 ---
 
-## 🗂 Project Structure 
+## 🚀 Quick Start
 
-obstacle-detection-yolo/
-├── config/ # Configuration (settings, logging, data.yaml)
-├── data/ # Dataset (ignored by git)
-├── models/ # Trained weights (best.pt, last.pt)
-├── src/ # Source code
-│ ├── train.py # Training script (auto‑resume)
-│ ├── predict.py # Single image prediction
-│ ├── evaluate.py # Evaluate on test set
-│ ├── data/ # Dataset loaders & converters
-│ ├── models/ # YOLO wrapper
-│ ├── utils/ # Visualization, metrics, logger
-│ └── scripts/ # Utility scripts (split, check labels)
-├── logs/ # Training logs
-├── tests/ # Unit tests
-├── docs/ # Documentation
-├── requirements.txt
-├── Makefile
-├── Dockerfile
-└── README.md
+### 1. Clone the repository
+```bash
+git clone https://github.com/nh30073007/obstacle-detection-yolo.git
+cd obstacle-detection-yolo
 
 
-
----
 
 ## 🚀 Quick Start
 

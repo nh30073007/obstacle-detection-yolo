@@ -79,8 +79,11 @@ python src/predict.py --image test.jpg --model models/best.pt
 
 make eval
 # or
+
+
 python src/evaluate.py
-🧪 Customization
+
+Customization
 Parameter	Description	Default
 DEVICE	cpu or 0 (GPU)	0
 EPOCHS	Number of training epochs	100
@@ -126,6 +129,8 @@ obstacle-detection-yolo/
 ├── Makefile                    # Simplified commands
 ├── requirements.txt            # Python dependencies
 └── README.md                   # Project documentation
+
+
 🐳 Docker Deployment
 Build Docker image
 bash
